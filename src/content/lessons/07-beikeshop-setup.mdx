@@ -1,0 +1,26 @@
+---
+id: beikeshop-setup
+title: 建立 BeikeShop 可重复基线
+description: 运行官方项目，记录环境、数据库、后台入口和验证步骤，再开始任何定制。
+phase: 商城代码
+order: 7
+estimatedMinutes: 75
+prerequisites: [ai-operations]
+outcomes: [本地运行截图, 可重复安装记录]
+sourceLinks:
+  - { label: BeikeShop 仓库, url: https://github.com/beikeshop/beikeshop, kind: code }
+---
+
+## 先验证官方基线
+
+BeikeShop 基于 PHP、Laravel、Vue 和关系数据库，并提供安装及 Docker 路径。选择一种方式，记录运行时版本、必要扩展、数据库配置和启动命令。秘密只放环境变量，不提交真实凭证。
+
+完成安装后验证：首页、商品详情、购物车、后台登录、商品创建。保留一份最小样例数据，未来升级时重复验证。
+
+## 阅读地图
+
+从路由进入控制器，再跟到服务、模型和事件；不要从整个目录树漫游。先找“显示商品”这一条只读链路，画出请求经过的文件和数据对象。
+
+## 本节任务
+
+写一份新机器可执行的安装记录，并让同伴或全新环境复现。任何手工但未记录的步骤都算基线缺陷。

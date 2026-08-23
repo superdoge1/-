@@ -1,0 +1,14 @@
+export interface LessonQuiz{prompt:string;options:Array<{value:string;label:string}>;answers:string[];explanation:string}
+export const quizzes:Record<string,LessonQuiz>={
+'business-models':{prompt:'选择渠道时首先要匹配什么？',options:[{value:'customer',label:'目标客户的购买路径'},{value:'trend',label:'当前最热门的平台'},{value:'capability',label:'团队的履约和运营能力'}],answers:['customer','capability'],explanation:'渠道应匹配客户与组织能力，流量热度不能替代商业模型。'},
+'market-product':{prompt:'哪些是比“大盘很大”更有效的市场证据？',options:[{value:'demand',label:'可追溯的搜索、成交或询盘信号'},{value:'margin',label:'扣除到岸成本后的利润空间'},{value:'population',label:'人口总量'}],answers:['demand','margin'],explanation:'市场规模必须落到可获得需求与可持续利润。'},
+'unit-economics':{prompt:'贡献毛利应扣除哪些可变成本？',options:[{value:'landed',label:'到岸成本'},{value:'fees',label:'平台、支付与广告成本'},{value:'rent',label:'与每单无关的固定办公室租金'},{value:'returns',label:'预期退货损失'}],answers:['landed','fees','returns'],explanation:'先按订单计算可变成本，再用贡献毛利覆盖固定成本。'},
+'localization-growth':{prompt:'真正的本地化包括哪些工作？',options:[{value:'intent',label:'重写购买意图与利益点'},{value:'units',label:'单位、尺码和文化语境'},{value:'translate',label:'逐字机器翻译后直接发布'}],answers:['intent','units'],explanation:'本地化是降低理解和信任成本，不是简单换语言。'},
+'operations-compliance':{prompt:'面对税务与平台规则，课程模板的正确用途是什么？',options:[{value:'checklist',label:'作为核验清单'},{value:'source',label:'回到带日期的官方来源'},{value:'advice',label:'替代专业法律与税务意见'}],answers:['checklist','source'],explanation:'模板帮助发现问题，但规则必须按市场、日期和主体重新核验。'},
+'ai-operations':{prompt:'把业务数据交给 AI 前，应先做什么？',options:[{value:'requirements',label:'声明数据字段和缺失边界'},{value:'guess',label:'允许 AI 补全未知费用'},{value:'date',label:'记录来源和日期'}],answers:['requirements','date'],explanation:'数据不足时应显式停止推断，不能用漂亮答案替代事实。'},
+'beikeshop-setup':{prompt:'第一次部署 BeikeShop 最应先验证什么？',options:[{value:'baseline',label:'官方基线能够启动并登录后台'},{value:'plugin',label:'先安装大量插件'},{value:'env',label:'环境变量与数据库连接'}],answers:['baseline','env'],explanation:'先建立可重复基线，再做定制。'},
+'order-flow':{prompt:'阅读订单链路时应优先追踪什么？',options:[{value:'state',label:'状态变化和数据写入'},{value:'ui',label:'只看页面样式'},{value:'failure',label:'库存、支付失败与重试'}],answers:['state','failure'],explanation:'订单系统的核心是状态、事务边界和失败恢复。'},
+'global-config':{prompt:'多币种展示与结算之间的关键区别是什么？',options:[{value:'source',label:'汇率来源和更新时间'},{value:'settlement',label:'展示币种不等于实际结算币种'},{value:'symbol',label:'只替换货币符号即可'}],answers:['source','settlement'],explanation:'币种涉及价格来源、舍入、支付和财务对账，不是视觉替换。'},
+'extension-lab':{prompt:'安全扩展商城功能的优先方式是什么？',options:[{value:'hook',label:'使用模块、Hook 或事件边界'},{value:'core',label:'直接修改核心代码'},{value:'test',label:'为新行为建立独立验证'}],answers:['hook','test'],explanation:'非侵入扩展降低升级冲突，并让行为可单独测试。'},
+'launch-capstone':{prompt:'跨境店铺上线决策需要哪些证据？',options:[{value:'market',label:'市场与用户证据'},{value:'economics',label:'单位经济模型和敏感性分析'},{value:'ops',label:'履约、合规和回滚检查表'},{value:'feeling',label:'团队感觉机会不错'}],answers:['market','economics','ops'],explanation:'上线是证据链，不是一页乐观预测。'}
+};

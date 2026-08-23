@@ -1,0 +1,34 @@
+---
+id: unit-economics
+title: 算清一张订单的单位经济
+description: 将采购、头程、关税、平台、支付、广告、尾程和退货纳入贡献毛利。
+phase: 业务基础
+order: 3
+estimatedMinutes: 80
+prerequisites: [market-product]
+outcomes: [单位经济模型, 三情景敏感性分析]
+sourceLinks:
+  - { label: eCommerce Skills 利润工具, url: https://github.com/nexscope-ai/eCommerce-Skills, kind: primary }
+---
+
+## 从贡献毛利开始
+
+```text
+贡献毛利 = 含税销售收入
+         - 产品采购与包装
+         - 头程、关税与清关
+         - 平台与支付手续费
+         - 尾程履约
+         - 广告获客成本
+         - 预期退款、退货与损耗
+```
+
+不要只计算“理想订单”。建立基准、保守、压力三个情景，变化退货率、广告成本、汇率与物流费用。盈亏平衡销量和最大可承受 CAC 比单一利润率更能指导运营。
+
+## 数据纪律
+
+每个输入记录币种、是否含税、来源、日期和适用市场。缺少费用时保留未知项，不让 AI 猜一个看似合理的数字。
+
+## 本节任务
+
+制作一张可复算表，并让另一人只依据来源重建结果。如果同一个费用在采购、头程或平台结算中重复出现，立即修正口径。

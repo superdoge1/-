@@ -1,0 +1,22 @@
+---
+id: global-config
+title: 配置语言、币种、支付与物流
+description: 理解跨境展示与结算差异，为目标市场建立可核验的店铺配置矩阵。
+phase: 商城代码
+order: 9
+estimatedMinutes: 80
+prerequisites: [order-flow]
+outcomes: [目标市场配置矩阵, 一次多币种订单验证]
+sourceLinks:
+  - { label: BeikeShop 功能与文档入口, url: https://github.com/beikeshop/beikeshop, kind: code }
+---
+
+## 配置也是业务逻辑
+
+语言决定内容与客服承诺；币种涉及汇率、舍入、支付和财务对账；物流决定承诺时间、追踪和退货路径。建立矩阵：市场、语言、展示币种、结算币种、支付方式、物流方式、税费展示、退货地址。
+
+汇率必须记录来源与更新时间。测试含折扣、运费和税费的订单，确认前台金额、支付金额、后台订单和退款口径一致。
+
+## 本节任务
+
+为一个目标市场新增语言和币种，配置一条可用支付与物流路径。完成下单、取消和退款演练，并记录无法由 BeikeShop 核心配置覆盖、需要插件或定制的部分。

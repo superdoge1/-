@@ -1,0 +1,22 @@
+---
+id: order-flow
+title: 追踪商品到订单的状态流
+description: 沿购物车、结账、库存、支付与订单写入理解电商系统的事务边界。
+phase: 商城代码
+order: 8
+estimatedMinutes: 90
+prerequisites: [beikeshop-setup]
+outcomes: [订单状态图, 一次失败路径调试记录]
+sourceLinks:
+  - { label: BeikeShop 源码, url: https://github.com/beikeshop/beikeshop, kind: code }
+---
+
+## 订单是状态机
+
+从加入购物车开始记录：价格何时计算、库存何时校验、地址和运费何时确定、支付前后写入什么、失败怎样恢复。区分购物车快照、支付状态和履约状态，避免把一个“status”当作全部事实。
+
+重点观察重复提交、库存竞争和支付回调。可靠系统必须识别同一请求，避免重复扣款或重复建单；跨服务失败时保留可重试或人工处理的状态。
+
+## 本节任务
+
+在本地创建一张正常订单，再人为制造一种失败。沿日志、数据库和代码定位状态变化，画出成功与失败两条路线。写下哪个边界需要事务，哪个边界只能最终一致。

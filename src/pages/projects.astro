@@ -1,0 +1,4 @@
+---
+import BaseLayout from'../layouts/BaseLayout.astro';import{withBase}from'../lib/urls';
+---
+<BaseLayout title="实战单"><div class="page-shell"><span class="eyebrow">DELIVERABLES</span><div class="section-heading"><h2>三份实战单</h2><p>从一张能算清的订单，走到一个能运行、能解释的目标市场店铺。</p></div><div class="project-grid"><article class="project-card"><span class="eyebrow">WORKSHEET 01</span><h2>单位经济模型</h2><p>为三个销量情景计算贡献毛利、盈亏平衡与最大可承受获客成本。</p><a class="button secondary" href={withBase('learn/unit-economics/')}>开始测算</a></article><article class="project-card"><span class="eyebrow">WORKSHEET 02</span><h2>AI 市场研究</h2><p>使用结构化 Skill 产出市场评分，并逐项标记数据来源、日期和缺口。</p><a class="button secondary" href={withBase('learn/ai-operations/')}>开始调研</a></article><article class="project-card"><span class="eyebrow">CAPSTONE</span><h2>目标市场店铺</h2><p>提交市场依据、运营方案、BeikeShop 配置与上线前检查表。</p><a class="button" href={withBase('learn/launch-capstone/')}>开始结业项目</a></article></div></div></BaseLayout>

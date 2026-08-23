@@ -1,0 +1,26 @@
+---
+id: extension-lab
+title: 用非侵入方式扩展商城
+description: 通过模块、Hook、事件和测试增加一个跨境能力，避免直接修改核心代码。
+phase: 商城代码
+order: 10
+estimatedMinutes: 100
+prerequisites: [global-config]
+outcomes: [一个独立扩展, 升级兼容说明]
+sourceLinks:
+  - { label: BeikeShop 模块化架构, url: https://github.com/beikeshop/beikeshop, kind: code }
+---
+
+## 选择一个窄扩展
+
+推荐练习：按目的国显示交付提醒、为订单保存海关备注，或在后台标记需要人工合规复核的商品。先写行为与数据边界，再找到 Hook 或事件扩展点。
+
+不要直接修改核心文件。扩展应能单独启停，失败时不破坏下单主链路，并对输入做最小验证。记录依赖的 BeikeShop 版本和事件契约。
+
+## 验证升级能力
+
+测试启用、禁用、缺少配置和异常输入。随后模拟核心版本升级：列出需要重新验证的接口，而不是承诺“永远兼容”。
+
+## 本节任务
+
+提交扩展代码、安装说明、测试证据和升级检查表。让另一个开发者不修改核心代码完成安装与卸载。
