@@ -1,7 +1,7 @@
 ---
 import type{LessonQuiz}from'../data/quizzes';interface Props{lessonId:string;lessonIds:string[];storageKey:string;quiz:LessonQuiz}const{lessonId,lessonIds,storageKey,quiz}=Astro.props;
 ---
-<aside class="lesson-controls" data-lesson-controls data-lesson-id={lessonId} data-lessons={JSON.stringify(lessonIds)} data-storage-key={storageKey} data-answers={JSON.stringify(quiz.answers)}><section><span class="eyebrow">DECISION CHECK</span><h2 id={`quiz-prompt-${lessonId}`}>{quiz.prompt}</h2><div class="quiz-options" role="group" aria-labelledby={`quiz-prompt-${lessonId}`}>{quiz.options.map(option=><label><input type="checkbox" name={`quiz-${lessonId}`} value={option.value}/><span>{option.label}</span></label>)}</div><button class="button secondary" type="button" data-check-quiz>核对判断</button><p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p><p class="explanation" hidden data-quiz-explanation>{quiz.explanation}</p></section><section><label class="note-label" for={`notes-${lessonId}`}>调研笔记 <span>仅保存在这台设备</span></label><textarea id={`notes-${lessonId}`} data-notes rows="6" placeholder="记录来源、日期、假设和待核验项……"></textarea><p class="save-status" data-save-status aria-live="polite">尚未保存</p></section><button class="button complete" type="button" data-complete-lesson>记入完成台账</button></aside>
+<aside class="lesson-controls" data-lesson-controls data-lesson-id={lessonId} data-lessons={JSON.stringify(lessonIds)} data-storage-key={storageKey} data-answers={JSON.stringify(quiz.answers)} aria-busy="true"><section><span class="eyebrow">DECISION CHECK</span><h2 id={`quiz-prompt-${lessonId}`}>{quiz.prompt}</h2><div class="quiz-options" role="group" aria-labelledby={`quiz-prompt-${lessonId}`}>{quiz.options.map(option=><label><input type="checkbox" name={`quiz-${lessonId}`} value={option.value} disabled/><span>{option.label}</span></label>)}</div><button class="button secondary" type="button" data-check-quiz disabled>核对判断</button><p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p><p class="explanation" hidden data-quiz-explanation>{quiz.explanation}</p></section><section><label class="note-label" for={`notes-${lessonId}`}>调研笔记 <span>仅保存在这台设备</span></label><textarea id={`notes-${lessonId}`} data-notes rows="6" placeholder="记录来源、日期、假设和待核验项……" disabled></textarea><p class="save-status" data-save-status aria-live="polite">尚未保存</p></section><button class="button complete" type="button" data-complete-lesson disabled>记入完成台账</button></aside>
 <script>
   import { createEmptyProgress, readStoredProgress, saveStoredProgress, scoreQuiz, type ProgressState } from '../lib/progress';
   document.querySelectorAll<HTMLElement>('[data-lesson-controls]').forEach((root) => {
@@ -55,5 +55,10 @@ import type{LessonQuiz}from'../data/quizzes';interface Props{lessonId:string;les
     });
     window.addEventListener('learning-progress-changed', render);
     render();
+    root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, button').forEach((control) => {
+      control.disabled = false;
+    });
+    root.dataset.ready = 'true';
+    root.removeAttribute('aria-busy');
   });
 </script>
