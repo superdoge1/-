@@ -1,5 +1,59 @@
 ---
 import type{LessonQuiz}from'../data/quizzes';interface Props{lessonId:string;lessonIds:string[];storageKey:string;quiz:LessonQuiz}const{lessonId,lessonIds,storageKey,quiz}=Astro.props;
 ---
-<aside class="lesson-controls" data-lesson-controls data-lesson-id={lessonId} data-lessons={JSON.stringify(lessonIds)} data-storage-key={storageKey} data-answers={JSON.stringify(quiz.answers)}><section><span class="eyebrow">DECISION CHECK</span><h2>{quiz.prompt}</h2><div class="quiz-options">{quiz.options.map(option=><label><input type="checkbox" name={`quiz-${lessonId}`} value={option.value}/><span>{option.label}</span></label>)}</div><button class="button secondary" type="button" data-check-quiz>核对判断</button><p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p><p class="explanation" hidden data-quiz-explanation>{quiz.explanation}</p></section><section><label class="note-label" for={`notes-${lessonId}`}>调研笔记 <span>仅保存在这台设备</span></label><textarea id={`notes-${lessonId}`} data-notes rows="6" placeholder="记录来源、日期、假设和待核验项……"></textarea><p class="save-status" data-save-status aria-live="polite">尚未保存</p></section><button class="button complete" type="button" data-complete-lesson>记入完成台账</button></aside>
-<script>import{parseProgress,scoreQuiz,type ProgressState}from'../lib/progress';document.querySelectorAll<HTMLElement>('[data-lesson-controls]').forEach(root=>{const key=root.dataset.storageKey??'';const lessonId=root.dataset.lessonId??'';const ids=JSON.parse(root.dataset.lessons??'[]')as string[];const answers=JSON.parse(root.dataset.answers??'[]')as string[];const note=root.querySelector<HTMLTextAreaElement>('[data-notes]');const complete=root.querySelector<HTMLButtonElement>('[data-complete-lesson]');const read=()=>parseProgress(localStorage.getItem(key),ids);const write=(state:ProgressState)=>{state.updatedAt=new Date().toISOString();localStorage.setItem(key,JSON.stringify(state));window.dispatchEvent(new CustomEvent('learning-progress-changed'))};const render=()=>{const state=read();if(note&&document.activeElement!==note)note.value=state.notes[lessonId]??'';const done=state.completedLessonIds.includes(lessonId);if(complete){complete.textContent=done?'已入账 · 点击撤销':'记入完成台账';complete.classList.toggle('is-done',done)}};root.querySelector('[data-check-quiz]')?.addEventListener('click',()=>{const selected=[...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')].map(input=>input.value);const correct=scoreQuiz(selected,answers);const feedback=root.querySelector<HTMLElement>('[data-quiz-feedback]');const explanation=root.querySelector<HTMLElement>('[data-quiz-explanation]');if(feedback)feedback.textContent=correct?'判断成立。继续保留来源与日期。':'证据链不完整，再检查所有选项。';if(explanation)explanation.hidden=!correct;const state=read();state.quizScores[lessonId]={score:correct?1:0,total:1,answeredAt:new Date().toISOString()};write(state)});note?.addEventListener('input',()=>{const state=read();state.notes[lessonId]=note.value;write(state);const status=root.querySelector<HTMLElement>('[data-save-status]');if(status)status.textContent='已保存到本机'});complete?.addEventListener('click',()=>{const state=read();state.completedLessonIds=state.completedLessonIds.includes(lessonId)?state.completedLessonIds.filter(id=>id!==lessonId):[...state.completedLessonIds,lessonId];write(state);render()});window.addEventListener('learning-progress-changed',render);render()});</script>
+<aside class="lesson-controls" data-lesson-controls data-lesson-id={lessonId} data-lessons={JSON.stringify(lessonIds)} data-storage-key={storageKey} data-answers={JSON.stringify(quiz.answers)}><section><span class="eyebrow">DECISION CHECK</span><h2 id={`quiz-prompt-${lessonId}`}>{quiz.prompt}</h2><div class="quiz-options" role="group" aria-labelledby={`quiz-prompt-${lessonId}`}>{quiz.options.map(option=><label><input type="checkbox" name={`quiz-${lessonId}`} value={option.value}/><span>{option.label}</span></label>)}</div><button class="button secondary" type="button" data-check-quiz>核对判断</button><p class="quiz-feedback" data-quiz-feedback aria-live="polite"></p><p class="explanation" hidden data-quiz-explanation>{quiz.explanation}</p></section><section><label class="note-label" for={`notes-${lessonId}`}>调研笔记 <span>仅保存在这台设备</span></label><textarea id={`notes-${lessonId}`} data-notes rows="6" placeholder="记录来源、日期、假设和待核验项……"></textarea><p class="save-status" data-save-status aria-live="polite">尚未保存</p></section><button class="button complete" type="button" data-complete-lesson>记入完成台账</button></aside>
+<script>
+  import { createEmptyProgress, readStoredProgress, saveStoredProgress, scoreQuiz, type ProgressState } from '../lib/progress';
+  document.querySelectorAll<HTMLElement>('[data-lesson-controls]').forEach((root) => {
+    const key = root.dataset.storageKey ?? '';
+    const lessonId = root.dataset.lessonId ?? '';
+    const ids = JSON.parse(root.dataset.lessons ?? '[]') as string[];
+    const answers = JSON.parse(root.dataset.answers ?? '[]') as string[];
+    const note = root.querySelector<HTMLTextAreaElement>('[data-notes]');
+    const complete = root.querySelector<HTMLButtonElement>('[data-complete-lesson]');
+    const status = root.querySelector<HTMLElement>('[data-save-status]');
+    let storage: Storage | null = null;
+    try { storage = window.localStorage; } catch { /* Use this page as a volatile fallback. */ }
+    let volatileState: ProgressState | null = null;
+    const read = () => volatileState ?? (storage ? readStoredProgress(storage, key, ids) : createEmptyProgress());
+    const write = (state: ProgressState) => {
+      state.updatedAt = new Date().toISOString();
+      const stored = storage ? saveStoredProgress(storage, key, state) : false;
+      volatileState = stored ? null : state;
+      if (status) status.textContent = stored ? '已保存到本机' : '浏览器未能保存；本页关闭后会丢失';
+      window.dispatchEvent(new CustomEvent('learning-progress-changed'));
+    };
+    const render = () => {
+      const state = read();
+      if (note && document.activeElement !== note) {
+        note.value = state.notes[lessonId] ?? '';
+        if (status && !volatileState && Object.hasOwn(state.notes, lessonId)) status.textContent = '已保存到本机';
+      }
+      const done = state.completedLessonIds.includes(lessonId);
+      if (complete) {
+        complete.textContent = done ? '已入账 · 点击撤销' : '记入完成台账';
+        complete.classList.toggle('is-done', done);
+      }
+    };
+    root.querySelector('[data-check-quiz]')?.addEventListener('click', () => {
+      const selected = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')].map((input) => input.value);
+      const correct = scoreQuiz(selected, answers);
+      const feedback = root.querySelector<HTMLElement>('[data-quiz-feedback]');
+      const explanation = root.querySelector<HTMLElement>('[data-quiz-explanation]');
+      if (feedback) feedback.textContent = correct ? '判断成立。继续保留来源与日期。' : '证据链不完整，再检查所有选项。';
+      if (explanation) explanation.hidden = !correct;
+      const state = read();
+      state.quizScores[lessonId] = { score: correct ? 1 : 0, total: 1, answeredAt: new Date().toISOString() };
+      write(state);
+    });
+    note?.addEventListener('input', () => { const state = read(); state.notes[lessonId] = note.value; write(state); });
+    complete?.addEventListener('click', () => {
+      const state = read();
+      state.completedLessonIds = state.completedLessonIds.includes(lessonId) ? state.completedLessonIds.filter((id) => id !== lessonId) : [...state.completedLessonIds, lessonId];
+      write(state);
+      render();
+    });
+    window.addEventListener('learning-progress-changed', render);
+    render();
+  });
+</script>
