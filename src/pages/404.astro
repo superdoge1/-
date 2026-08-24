@@ -1,4 +1,4 @@
 ---
 import BaseLayout from'../layouts/BaseLayout.astro';import{withBase}from'../lib/urls';
 ---
-<BaseLayout title="航线未找到"><div class="page-shell hero"><div><span class="eyebrow">ROUTE NOT FOUND · 404</span><h1>这条航线<span>没有登记。</span></h1><p class="hero-copy">返回航线图，从有来源、有成本、有履约方案的下一站继续。</p><a class="button" href={withBase('roadmap/')}>返回航线图</a></div></div></BaseLayout>
+<BaseLayout title="航线未找到"><div class="page-shell hero not-found"><div><span class="eyebrow">ROUTE NOT FOUND · 404</span><h1>这条航线<span>没有登记。</span></h1><p class="hero-copy">返回航线图，从有来源、有成本、有履约方案的下一站继续。</p><a class="button" href={withBase('roadmap/')}>返回航线图</a></div></div></BaseLayout>

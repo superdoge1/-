@@ -1,4 +1,4 @@
 ---
 import{withBase}from'../lib/urls';interface Props{id:string;title:string;description:string;phase:string;order:number;estimatedMinutes:number;outcomes:string[]}const{id,title,description,phase,order,estimatedMinutes,outcomes}=Astro.props;
 ---
-<article class="lesson-card"><div class="route-index"><small>PORT</small><strong>{String(order).padStart(2,'0')}</strong></div><div><p class="lesson-meta"><span>{phase}</span><span>{estimatedMinutes} MIN</span></p><h3><a href={withBase(`learn/${id}/`)}>{title}</a></h3><p>{description}</p><p class="outcome">交付：{outcomes[0]}</p></div></article>
+<article class="lesson-card"><div class="route-index" aria-hidden="true"><small>PORT</small><strong>{String(order).padStart(2,'0')}</strong></div><div class="port-copy"><p class="lesson-meta"><span>{phase}</span><span>{estimatedMinutes} MIN</span></p><h3><a href={withBase(`learn/${id}/`)}>{title}</a></h3><p>{description}</p><p class="outcome">交付：{outcomes[0]}</p></div><span class="port-status" aria-hidden="true">进入港口 →</span></article>

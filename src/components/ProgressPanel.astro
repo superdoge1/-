@@ -1,7 +1,7 @@
 ---
 interface Props{lessonIds:string[];storageKey:string}const{lessonIds,storageKey}=Astro.props;
 ---
-<section class="progress-panel" data-progress-panel data-storage-key={storageKey} data-lessons={JSON.stringify(lessonIds)} aria-label="学习进度"><div><span class="eyebrow">LEARNING LEDGER</span><strong data-progress-label>0 / {lessonIds.length} 已完成</strong></div><div class="progress-track" aria-hidden="true"><span data-progress-fill></span></div><button class="text-button" type="button" data-reset-progress>清空台账</button></section>
+<section class="progress-panel" data-progress-panel data-storage-key={storageKey} data-lessons={JSON.stringify(lessonIds)} aria-label="学习进度"><div class="progress-summary"><span class="eyebrow">LEARNING MANIFEST</span><strong data-progress-label>0 / {lessonIds.length} 港口完成</strong></div><div class="progress-track" role="progressbar" aria-label="已完成课程比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-progress-fill></span></div><strong class="progress-percentage" data-progress-percentage>0%</strong><button class="text-button" type="button" data-reset-progress>清空台账</button></section>
 <script>
   import { calculateProgress, clearStoredProgress, readStoredProgress } from '../lib/progress';
   document.querySelectorAll<HTMLElement>('[data-progress-panel]').forEach((panel) => {
@@ -14,8 +14,12 @@ interface Props{lessonIds:string[];storageKey:string}const{lessonIds,storageKey}
       const value = calculateProgress(completed, ids);
       const label = panel.querySelector<HTMLElement>('[data-progress-label]');
       const fill = panel.querySelector<HTMLElement>('[data-progress-fill]');
-      if (label) label.textContent = `${value.completed} / ${value.total} 已完成 · ${value.percentage}%`;
+      const percentage = panel.querySelector<HTMLElement>('[data-progress-percentage]');
+      const track = panel.querySelector<HTMLElement>('[role="progressbar"]');
+      if (label) label.textContent = `${value.completed} / ${value.total} 港口完成`;
       if (fill) fill.style.width = `${value.percentage}%`;
+      if (percentage) percentage.textContent = `${value.percentage}%`;
+      if (track) track.setAttribute('aria-valuenow', String(value.percentage));
     };
     panel.querySelector('[data-reset-progress]')?.addEventListener('click', () => {
       if (confirm('清除本机保存的课程进度、分数和笔记？')) {
